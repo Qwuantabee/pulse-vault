@@ -1,0 +1,19 @@
+{
+  "name": "Pulse Vault",
+  "short_name": "Pulse",
+  "description": "Zero-knowledge encrypted read-only client",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23141619'/%3E%3Crect x='48' y='48' width='416' height='416' fill='none' stroke='%23f5f2eb' stroke-width='20'/%3E%3Cpath d='M116 272h68l38-88 52 152 44-104 28 40h50' fill='none' stroke='%23f5f2eb' stroke-width='24' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

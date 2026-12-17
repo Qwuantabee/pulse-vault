@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ink">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#141619" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pulse Vault" />
+  <title>Encrypted Vault</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23141619'/%3E%3Crect x='48' y='48' width='416' height='416' fill='none' stroke='%23f5f2eb' stroke-width='20'/%3E%3Cpath d='M116 272h68l38-88 52 152 44-104 28 40h50' fill='none' stroke='%23f5f2eb' stroke-width='24' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23141619'/%3E%3Crect x='48' y='48' width='416' height='416' fill='none' stroke='%23f5f2eb' stroke-width='20'/%3E%3Cpath d='M116 272h68l38-88 52 152 44-104 28 40h50' fill='none' stroke='%23f5f2eb' stroke-width='24' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pulse_vault_theme_v2");
+        if (t === "ink" || t === "paper") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="vault.css" />
+</head>
+<body>
+  <main id="vault-lock" class="v-shell" aria-label="Encrypted Vault Access">
+    <div class="v-card">
+      <div class="v-top">
+        <div class="v-brand">
+          <span class="v-name">PULSE VAULT</span>
+          <span class="v-sep">/</span>
+          <span class="v-sub">READ-ONLY ENCRYPTED CLIENT</span>
+        </div>
+        <button type="button" id="v-theme-btn" class="v-btn v-btn-sm">Paper</button>
+      </div>
+
+      <div class="v-body">
+        <h1 class="v-heading">Invite Link or Token Required</h1>
+        <p class="v-copy">
+          Content is encrypted with <code>AES-256-GCM</code> and decrypted locally inside your browser via WebCrypto.
+          Open your private invite link once to save access on this device.
+        </p>
+
+        <form id="v-form" class="v-form" autocomplete="off">
+          <label for="v-token" class="v-label">INVITE LINK OR TOKEN (ID:KEY)</label>
+          <div class="v-row">
+            <input
+              id="v-token"
+              type="password"
+              class="v-input"
+              placeholder="Paste #g=...&k=... link or id:key"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+            />
+            <button type="button" id="v-show-btn" class="v-btn v-btn-sm">Show</button>
+          </div>
+          <div id="v-err" class="v-err v-hidden" role="alert"></div>
+          <div class="v-actions">
+            <button type="submit" id="v-submit" class="v-btn v-btn-primary">Unlock View</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="v-foot">
+        <span>Zero-knowledge read-only shell</span>
+        <span id="v-status" class="v-mono">LOCKED</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="vault-mount" class="v-hidden"></div>
+  <script src="vault.js"></script>
+</body>
+</html>
